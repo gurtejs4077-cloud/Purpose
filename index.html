@@ -27,6 +27,211 @@
     cursor: none;
   }
 
+  /* ===== ENTRY / SPLASH PAGE ===== */
+  #entryScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(160deg, #1a0a10, #2d1b1b, #5c1c2e);
+    overflow: hidden;
+    transition: opacity 1.2s ease, transform 1.2s ease;
+  }
+  #entryScreen.hide {
+    opacity: 0;
+    transform: scale(1.04);
+    pointer-events: none;
+  }
+
+  /* Animated stars background */
+  .entry-stars {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+    animation: starTwinkle ease-in-out infinite;
+  }
+  @keyframes starTwinkle {
+    0%, 100% { opacity: 0.2; transform: scale(1); }
+    50%       { opacity: 1;   transform: scale(1.5); }
+  }
+
+  /* Rising petals on entry */
+  .entry-petal {
+    position: absolute;
+    width: 10px; height: 14px;
+    background: linear-gradient(135deg, #f7c5c5, #e8536a);
+    border-radius: 50% 0 50% 0;
+    animation: entryPetalRise linear infinite;
+    opacity: 0;
+  }
+  @keyframes entryPetalRise {
+    0%   { bottom: -20px; opacity: 0; transform: translateX(0) rotate(0deg); }
+    10%  { opacity: 0.8; }
+    100% { bottom: 110%; opacity: 0; transform: translateX(60px) rotate(360deg); }
+  }
+
+  .entry-inner { position: relative; z-index: 2; text-align: center; }
+
+  .entry-heart {
+    font-size: clamp(4rem, 12vw, 7rem);
+    display: block;
+    animation: entryHeartbeat 1.6s ease-in-out infinite;
+    margin-bottom: 20px;
+  }
+  @keyframes entryHeartbeat {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(232,83,106,0.5)); }
+    30%       { transform: scale(1.18); filter: drop-shadow(0 0 30px rgba(232,83,106,0.9)); }
+    50%       { transform: scale(1); }
+    70%       { transform: scale(1.1); filter: drop-shadow(0 0 20px rgba(232,83,106,0.7)); }
+  }
+
+  .entry-title {
+    font-family: 'Sacramento', cursive;
+    font-size: clamp(3rem, 9vw, 6rem);
+    color: var(--blush);
+    line-height: 1.1;
+    margin-bottom: 8px;
+    animation: entryFadeDown 1.2s 0.3s ease both;
+  }
+  .entry-names {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.1rem, 3.5vw, 1.8rem);
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    animation: entryFadeDown 1.2s 0.6s ease both;
+  }
+  .entry-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+    font-style: italic;
+    color: rgba(247,197,197,0.75);
+    margin-bottom: 54px;
+    animation: entryFadeDown 1.2s 0.9s ease both;
+  }
+
+  @keyframes entryFadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .entry-btn {
+    position: relative;
+    padding: 18px 64px;
+    background: linear-gradient(135deg, var(--rose), var(--wine));
+    color: white;
+    border: none;
+    border-radius: 60px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1rem, 3vw, 1.35rem);
+    font-style: italic;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    animation: entryFadeDown 1.2s 1.2s ease both, btnPulse 2.5s 2.5s ease-in-out infinite;
+    box-shadow: 0 12px 40px rgba(232,83,106,0.45);
+    transition: transform 0.3s, box-shadow 0.3s;
+    overflow: hidden;
+  }
+  .entry-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+    border-radius: inherit;
+  }
+  .entry-btn:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 20px 55px rgba(232,83,106,0.65);
+  }
+  @keyframes btnPulse {
+    0%, 100% { box-shadow: 0 12px 40px rgba(232,83,106,0.45); }
+    50%       { box-shadow: 0 12px 60px rgba(232,83,106,0.75), 0 0 0 10px rgba(232,83,106,0.1); }
+  }
+
+  .entry-hint {
+    margin-top: 24px;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    color: rgba(247,197,197,0.4);
+    text-transform: uppercase;
+    animation: entryFadeDown 1.2s 1.5s ease both, hintBlink 3s 2.5s ease-in-out infinite;
+  }
+  @keyframes hintBlink {
+    0%, 100% { opacity: 0.4; }
+    50%       { opacity: 0.9; }
+  }
+
+  .entry-divider {
+    width: 180px; height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 28px auto 32px;
+    animation: entryFadeDown 1.2s 1s ease both;
+  }
+
+  /* ===== MUSIC TOGGLE BUTTON ===== */
+  #musicToggle {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 99998;
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    border: 2px solid rgba(232,83,106,0.5);
+    background: rgba(255,248,240,0.85);
+    backdrop-filter: blur(10px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.4rem;
+    box-shadow: 0 6px 24px rgba(232,83,106,0.25);
+    transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+    animation: popIn 0.6s cubic-bezier(0.175,0.885,0.32,1.275) both;
+  }
+  #musicToggle:hover {
+    transform: scale(1.15);
+    box-shadow: 0 10px 32px rgba(232,83,106,0.45);
+    background: rgba(255,240,243,0.95);
+  }
+  #musicToggle .music-bar-wrap {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 20px;
+  }
+  #musicToggle .music-bar-wrap span {
+    display: block;
+    width: 4px;
+    border-radius: 3px;
+    background: var(--rose);
+    animation: musicBar 0.8s ease-in-out infinite alternate;
+  }
+  #musicToggle .music-bar-wrap span:nth-child(1) { height: 10px; animation-delay: 0s; }
+  #musicToggle .music-bar-wrap span:nth-child(2) { height: 18px; animation-delay: 0.15s; }
+  #musicToggle .music-bar-wrap span:nth-child(3) { height: 12px; animation-delay: 0.3s; }
+  #musicToggle .music-bar-wrap span:nth-child(4) { height: 16px; animation-delay: 0.1s; }
+  @keyframes musicBar {
+    from { transform: scaleY(0.4); }
+    to   { transform: scaleY(1); }
+  }
+  #musicToggle.paused .music-bar-wrap span {
+    animation-play-state: paused;
+    opacity: 0.4;
+  }
+  #musicToggle .pause-icon { display: none; font-size: 1.6rem; }
+  #musicToggle.paused .music-bar-wrap { display: none; }
+  #musicToggle.paused .pause-icon { display: block; }
+
   /* Custom cursor */
   .cursor {
     width: 20px; height: 20px;
@@ -562,7 +767,7 @@
     font-style: italic;
   }
 
-  /* ===== ANIMATIONS: Keyframes ===== */
+  /* ===== ANIMATIONS ===== */
   @keyframes fadeInDown {
     from { opacity: 0; transform: translateY(-30px); }
     to   { opacity: 1; transform: translateY(0); }
@@ -614,10 +819,16 @@
     .timeline-item { padding-right: 0; padding-left: 50px; justify-content: flex-start; }
     .timeline-item:nth-child(even) { padding-left: 50px; }
     .timeline-dot { left: 20px; }
+    #musicToggle { bottom: 16px; right: 16px; width: 44px; height: 44px; }
   }
 </style>
 </head>
 <body>
+
+<!-- ===== BACKGROUND AUDIO ===== -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
 
 <!-- Custom cursor -->
 <div class="cursor" id="cursor"></div>
@@ -626,8 +837,33 @@
 <!-- Floating hearts background -->
 <div class="hearts-bg" id="heartsBg"></div>
 
+<!-- ===== ENTRY / SPLASH PAGE ===== -->
+<div id="entryScreen">
+  <div class="entry-stars" id="entryStars"></div>
+
+  <div class="entry-inner">
+    <span class="entry-heart">💕</span>
+    <h1 class="entry-title">A Love Story</h1>
+    <p class="entry-names">Manpreet &nbsp;♡&nbsp; Sukhpreet</p>
+    <p class="entry-tagline">Written in the stars, felt in the heart…</p>
+    <div class="entry-divider"></div>
+    <button class="entry-btn" id="enterBtn" onclick="enterSite()">
+      ✨ &nbsp; Enter Our World &nbsp; ✨
+    </button>
+    <p class="entry-hint">♪ &nbsp; Music will play &nbsp; ♪</p>
+  </div>
+</div>
+
+<!-- ===== MUSIC TOGGLE ===== -->
+<div id="musicToggle" onclick="toggleMusic()" title="Toggle music">
+  <div class="music-bar-wrap">
+    <span></span><span></span><span></span><span></span>
+  </div>
+  <span class="pause-icon">♪</span>
+</div>
+
 <!-- Navigation -->
-<nav>
+<nav id="mainNav" style="display:none;">
   <a href="#" onclick="showPage(1)" class="active" id="nav1">Home</a>
   <a href="#" onclick="showPage(2)" id="nav2">Reasons</a>
   <a href="#" onclick="showPage(3)" id="nav3">Letter</a>
@@ -657,33 +893,38 @@
   <div class="reasons-grid">
     <div class="reason-card" style="animation-delay:0.1s">
       <span class="reason-num">①</span>
-      <p class="reason-title">Your Smile</p>
-      <p class="reason-text">The way you smile can turn the darkest day into the most beautiful sunrise. It's my favourite thing in the world.</p>
+      <p class="reason-title">Your Mesmerizing Eyes</p>
+      <p class="reason-text">They say eyes are the windows to the soul, and in yours, I see a universe of kindness and love that I never want to stop exploring.</p>
     </div>
     <div class="reason-card" style="animation-delay:0.2s">
       <span class="reason-num">②</span>
-      <p class="reason-title">Your Kindness</p>
-      <p class="reason-text">You have a heart so warm, so gentle — the way you care for everyone around you makes me fall for you every single day.</p>
+      <p class="reason-title">Your Gentle Hands</p>
+      <p class="reason-text">The way your hands feel in mine makes me feel like everything is right in the world. They are my favorite place to be held.</p>
     </div>
     <div class="reason-card" style="animation-delay:0.3s">
       <span class="reason-num">③</span>
-      <p class="reason-title">Your Laugh</p>
-      <p class="reason-text">Your laugh is the most beautiful sound I have ever heard. I'd do anything, absolutely anything, to hear it every day.</p>
+      <p class="reason-title">Your Beautiful Hair</p>
+      <p class="reason-text">Every strand of your hair seems to catch the light and my heart along with it. It is the perfect crown to your stunning beauty.</p>
     </div>
     <div class="reason-card" style="animation-delay:0.4s">
       <span class="reason-num">④</span>
-      <p class="reason-title">The Way You Care</p>
-      <p class="reason-text">You notice the little things. You remember what matters. You make people feel seen — and you made me feel chosen.</p>
+      <p class="reason-title">Your Radiant Appearance</p>
+      <p class="reason-text">You carry a grace that is rare and a radiance that lights up every room. To me, you are the most beautiful person I have ever known.</p>
     </div>
     <div class="reason-card" style="animation-delay:0.5s">
       <span class="reason-num">⑤</span>
-      <p class="reason-title">Your Strength</p>
-      <p class="reason-text">You carry yourself with such grace and such fire. You are both soft and strong — and I admire that more than words can say.</p>
+      <p class="reason-title">Your Witty Humour</p>
+      <p class="reason-text">Your wit and the way you can make me laugh with just a look are treasures. Life is so much brighter because of your contagious joy.</p>
     </div>
     <div class="reason-card" style="animation-delay:0.6s">
       <span class="reason-num">⑥</span>
-      <p class="reason-title">Simply You</p>
-      <p class="reason-text">Not one reason, not a hundred — just you. Everything you are, every flaw and every light — I love it all, completely.</p>
+      <p class="reason-title">Your Rosy Cheeks</p>
+      <p class="reason-text">I love the way they glow when you're happy and the soft blush that appears when you're shy. They are simply perfect.</p>
+    </div>
+    <div class="reason-card" style="animation-delay:0.7s">
+      <span class="reason-num">⑦</span>
+      <p class="reason-title">Your Gidha Grace</p>
+      <p class="reason-text">Watching you dance Gidha is like watching poetry in motion. The way you move with such traditional energy and grace is absolutely mesmerizing.</p>
     </div>
   </div>
 </div>
@@ -796,7 +1037,7 @@
       <div class="timeline-dot"></div>
       <div class="timeline-content">
         <span class="timeline-emoji">💍</span>
-        <p class="timeline-event">Forever & Always</p>
+        <p class="timeline-event">Forever &amp; Always</p>
         <p class="timeline-date">Our story is just beginning…</p>
       </div>
     </div>
@@ -804,6 +1045,80 @@
 </div>
 
 <script>
+  // ---- Entry Stars ----
+  (function createStars() {
+    const container = document.getElementById('entryStars');
+    for (let i = 0; i < 80; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      const size = 1 + Math.random() * 3;
+      s.style.cssText = `
+        width:${size}px; height:${size}px;
+        left:${Math.random()*100}%;
+        top:${Math.random()*100}%;
+        animation-duration:${1.5 + Math.random()*3}s;
+        animation-delay:${Math.random()*3}s;
+      `;
+      container.appendChild(s);
+    }
+  })();
+
+  // ---- Entry Petals ----
+  function spawnEntryPetal() {
+    const el = document.createElement('div');
+    el.className = 'entry-petal';
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.animationDuration = (5 + Math.random() * 6) + 's';
+    el.style.animationDelay = (Math.random() * 3) + 's';
+    document.getElementById('entryScreen').appendChild(el);
+    setTimeout(() => el.remove(), 11000);
+  }
+  const entryPetalInterval = setInterval(spawnEntryPetal, 700);
+
+  // ---- Enter Site ----
+  let musicStarted = false;
+
+  function enterSite() {
+    const audio = document.getElementById('bgMusic');
+    audio.volume = 0;
+    audio.play().then(() => {
+      musicStarted = true;
+      // Fade in audio
+      let vol = 0;
+      const fadeIn = setInterval(() => {
+        vol = Math.min(vol + 0.04, 0.75);
+        audio.volume = vol;
+        if (vol >= 0.75) clearInterval(fadeIn);
+      }, 80);
+    }).catch(() => {});
+
+    // Animate entry screen out
+    const entry = document.getElementById('entryScreen');
+    entry.classList.add('hide');
+    setTimeout(() => {
+      entry.style.display = 'none';
+      clearInterval(entryPetalInterval);
+    }, 1300);
+
+    // Show nav and music toggle
+    document.getElementById('mainNav').style.display = 'flex';
+    const toggle = document.getElementById('musicToggle');
+    toggle.style.display = 'flex';
+  }
+
+  // ---- Music Toggle ----
+  function toggleMusic() {
+    const audio = document.getElementById('bgMusic');
+    const btn = document.getElementById('musicToggle');
+    if (audio.paused) {
+      audio.play();
+      btn.classList.remove('paused');
+    } else {
+      audio.pause();
+      btn.classList.add('paused');
+    }
+  }
+
   // ---- Cursor ----
   const cursor = document.getElementById('cursor');
   const trail = document.getElementById('cursorTrail');
@@ -873,6 +1188,7 @@
     document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
     document.getElementById('page' + n).classList.add('active');
     document.getElementById('nav' + n).classList.add('active');
+    window.scrollTo(0, 0);
   }
 
   // ---- No button run away ----
@@ -894,10 +1210,8 @@
     document.getElementById('proposalContent').style.display = 'none';
     const msg = document.getElementById('yesMessage');
     msg.style.display = 'block';
-    // Remove runaway button if floating
     const noBtn = document.getElementById('noBtn');
     if (noBtn) noBtn.remove();
-    // Burst of sparkles
     for (let i = 0; i < 40; i++) {
       setTimeout(() => burstSparkle(), i * 80);
     }
